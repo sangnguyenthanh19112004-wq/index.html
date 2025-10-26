@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Sinh Nhật! 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ffc3f0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .password-screen {
+            text-align: center;
+            position: absolute;
+            z-index: 200;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ffc3f0 100%);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .password-screen.hidden {
+            display: none;
+        }
+
+        .password-container {
+            background: white;
+            padding: 50px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.4);
+            animation: slideIn 1s ease-out;
+        }
+
+        .password-title {
+            font-size: 2.5em;
+            color: #ff1493;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .password-subtitle {
+            font-size: 1.3em;
+            color: #c71585;
+            margin-bottom: 30px;
+        }
+
+        .password-input {
+            width: 250px;
+            padding: 15px 20px;
+            font-size: 1.5em;
+            text-align: center;
+            border: 3px solid #ff69b4;
+            border-radius: 15px;
+            outline: none;
+            letter-spacing: 10px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .password-input:focus {
+            border-color: #ff1493;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+        }
+
+        .password-btn {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            font-size: 1.3em;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .password-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .password-btn:active {
+            transform: scale(0.95);
+        }
+
+        .password-error {
+            color: #ff1493;
+            font-size: 1.1em;
+            margin-top: 15px;
+            display: none;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .password-hint {
+            color: #ff69b4;
+            font-size: 1em;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        .countdown {
+            text-align: center;
+            position: absolute;
+            z-index: 100;
+            display: none;
+        }
+
+        .countdown.show {
+            display: block;
+        }
+
+        .countdown-number {
+            font-size: 15em;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 0 30px rgba(255, 182, 193, 0.8);
+            animation: countScale 1s ease-in-out;
+        }
+
+        @keyframes countScale {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            animation: slideIn 1s ease-out;
+            position: relative;
+            z-index: 10;
+            display: none;
+        }
+
+        .container.show {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        h1 {
+            font-size: 3.5em;
+            background: linear-gradient(45deg, #ff69b4, #ff1493, #c71585);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .cake {
+            font-size: 6em;
+            margin: 30px 0;
+            animation: rotate 3s ease-in-out infinite;
+        }
+
+        @keyframes rotate {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(-10deg);
+            }
+            75% {
+                transform: rotate(10deg);
+            }
+        }
+
+        .message {
+            font-size: 1.5em;
+            color: #333;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        .wishes {
+            font-size: 1.2em;
+            color: #ff1493;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        .happy-birthday {
+            font-size: 4em;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 0 20px rgba(255, 105, 180, 0.8);
+            margin-bottom: 30px;
+            animation: colorChange 2s infinite alternate;
+        }
+
+        @keyframes colorChange {
+            0% {
+                color: #ff69b4;
+                text-shadow: 0 0 20px #ff69b4;
+            }
+            50% {
+                color: #ff1493;
+                text-shadow: 0 0 20px #ff1493;
+            }
+            100% {
+                color: #c71585;
+                text-shadow: 0 0 20px #c71585;
+            }
+        }
+
+        /* Thiệp sinh nhật */
+        .card-container {
+            margin: 30px 0;
+            perspective: 1000px;
+        }
+
+        .birthday-card {
+            width: 300px;
+            height: 200px;
+            margin: 0 auto;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s;
+            cursor: pointer;
+        }
+
+        .birthday-card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #ffc3f0, #ff9a9e);
+            transform: rotateY(180deg);
+            color: #c71585;
+            font-size: 1.2em;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        .card-instruction {
+            color: #ff1493;
+            font-size: 1.1em;
+            margin-top: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        /* Hiệu ứng pháo hoa */
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            animation: explode 1.5s ease-out infinite;
+        }
+
+        @keyframes explode {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0);
+            }
+        }
+
+        /* Hiệu ứng bóng bay */
+        .balloon {
+            position: absolute;
+            font-size: 3em;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(10deg);
+            }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ff69b4;
+            animation: fall 3s linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .heart-float {
+            position: absolute;
+            font-size: 2em;
+            animation: floatHeart 4s ease-in-out infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes floatHeart {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+                opacity: 0.6;
+            }
+            50% {
+                transform: translateY(-40px) scale(1.2);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Màn hình nhập mật khẩu -->
+    <div class="password-screen" id="passwordScreen">
+        <div class="password-container">
+            <div class="password-title">🔐 Nhập Mật Khẩu</div>
+            <div class="password-subtitle">Để xem lời chúc sinh nhật 💕</div>
+            <input 
+                type="password" 
+                class="password-input" 
+                id="passwordInput" 
+                placeholder="****"
+                maxlength="4"
+                onkeypress="handleKeyPress(event)"
+            >
+            <br>
+            <button class="password-btn" onclick="checkPassword()">Mở Quà 🎁</button>
+            <div class="password-error" id="passwordError">❌ Sai mật khẩu rồi, thử lại nha!</div>
+            <div class="password-hint">💡 Gợi ý: Ngày sinh của em đó 😘</div>
+        </div>
+    </div>
+
+    <div class="countdown" id="countdown">
+        <div class="countdown-number" id="countdownNumber">3</div>
+    </div>
+
+    <div class="container" id="mainContent">
+        <div class="happy-birthday">HAPPY BIRTHDAY</div>
+        <h1>🎊 Chúc Mừng Sinh Nhật 🎊</h1>
+        <h2 style="color: #ff1493; font-size: 2em; margin: 20px 0;">Eiu Lê Thị Kim Như</h2>
+        <div class="cake">🎂</div>
+        
+        <!-- Thiệp sinh nhật -->
+        <div class="card-container">
+            <div class="birthday-card" id="birthdayCard" onclick="flipCard()">
+                <div class="card-front">
+                    🎁 Bấm để mở thiệp 🎁
+                </div>
+                <div class="card-back">
+                    <div>
+                        <strong style="font-size: 1.3em; color: #c71585;">Chúc mừng sinh nhật eiu của anh</strong><br><br>
+                        Chúc em có một tuổi mới thật vui vẻ và hạnh phúc<br>
+                        Chúc eiu luôn học giỏi và thành công<br>
+                        Và mãi bên cạnh aiu nha<br><br>
+                        <strong style="font-size: 1.4em;">Mãi Thương ❤️</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="card-instruction">👆 Bấm vào thiệp để xem lời chúc</div>
+        </div>
+
+        <div class="message">
+            <p>Yêu em nhiều! 💕</p>
+        </div>
+    </div>
+
+    <script>
+        const correctPassword = "2610";
+        
+        // Xử lý nhấn Enter
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                checkPassword();
+            }
+        }
+
+        // Kiểm tra mật khẩu
+        function checkPassword() {
+            const input = document.getElementById('passwordInput');
+            const password = input.value;
+            const errorDiv = document.getElementById('passwordError');
+            const passwordScreen = document.getElementById('passwordScreen');
+            const countdownDiv = document.getElementById('countdown');
+
+            if (password === correctPassword) {
+                // Đúng mật khẩu
+                passwordScreen.classList.add('hidden');
+                countdownDiv.classList.add('show');
+                startCountdown();
+            } else {
+                // Sai mật khẩu
+                errorDiv.style.display = 'block';
+                input.value = '';
+                input.style.animation = 'none';
+                setTimeout(() => {
+                    input.style.animation = 'shake 0.5s';
+                }, 10);
+                setTimeout(() => {
+                    errorDiv.style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        // Bắt đầu đếm ngược
+        function startCountdown() {
+            let count = 3;
+            const countdownNumber = document.getElementById('countdownNumber');
+            const mainContent = document.getElementById('mainContent');
+
+            const countdownInterval = setInterval(() => {
+                count--;
+                if (count > 0) {
+                    countdownNumber.textContent = count;
+                    countdownNumber.style.animation = 'none';
+                    setTimeout(() => {
+                        countdownNumber.style.animation = 'countScale 1s ease-in-out';
+                    }, 10);
+                } else if (count === 0) {
+                    countdownNumber.textContent = 'GO! 🎉';
+                    countdownNumber.style.fontSize = '10em';
+                    setTimeout(() => {
+                        document.getElementById('countdown').style.display = 'none';
+                        mainContent.classList.add('show');
+                        startEffects();
+                    }, 1000);
+                    clearInterval(countdownInterval);
+                }
+            }, 1000);
+        }
+
+        let count = 3;
+        const countdownDiv = document.getElementById('countdown');
+        const countdownNumber = document.getElementById('countdownNumber');
+        const mainContent = document.getElementById('mainContent');
+
+        // Đếm ngược (đã chuyển vào function startCountdown)
+
+        // Lật thiệp
+        function flipCard() {
+            document.getElementById('birthdayCard').classList.toggle('flipped');
+        }
+
+        // Tạo pháo hoa
+        function createFirework() {
+            const colors = ['#ff69b4', '#ff1493', '#c71585', '#ffb6c1', '#ff82ab'];
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            firework.style.left = Math.random() * 100 + '%';
+            firework.style.top = Math.random() * 100 + '%';
+            firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+            firework.style.setProperty('--tx', (Math.random() - 0.5) * 200 + 'px');
+            firework.style.setProperty('--ty', (Math.random() - 0.5) * 200 + 'px');
+            document.body.appendChild(firework);
+            setTimeout(() => firework.remove(), 1500);
+        }
+
+        // Tạo bóng bay
+        function createBalloon() {
+            const balloons = ['🎈', '🎈', '🎈'];
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            balloon.textContent = balloons[Math.floor(Math.random() * balloons.length)];
+            balloon.style.left = Math.random() * 90 + '%';
+            balloon.style.top = Math.random() * 80 + '%';
+            balloon.style.animationDelay = Math.random() * 2 + 's';
+            balloon.style.filter = 'hue-rotate(' + (Math.random() * 60 - 30) + 'deg)';
+            document.body.appendChild(balloon);
+        }
+
+        // Tạo confetti
+        function createConfetti() {
+            const colors = ['#ff69b4', '#ff1493', '#c71585', '#ffb6c1', '#ff82ab', '#ffc0cb'];
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.animationDelay = Math.random() * 3 + 's';
+            confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(confetti);
+            setTimeout(() => confetti.remove(), 6000);
+        }
+
+        // Tạo trái tim bay
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart-float';
+            heart.textContent = '❤️';
+            heart.style.left = Math.random() * 95 + '%';
+            heart.style.top = Math.random() * 90 + '%';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(heart);
+        }
+
+        // Khởi động các hiệu ứng sau khi đếm ngược
+        function startEffects() {
+            for (let i = 0; i < 8; i++) {
+                createBalloon();
+            }
+            for (let i = 0; i < 10; i++) {
+                createHeart();
+            }
+            setInterval(createFirework, 300);
+            setInterval(createConfetti, 200);
+        }
+    </script>
+</body>
+</html>
